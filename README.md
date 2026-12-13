@@ -26,11 +26,11 @@ untouched - the chip stays addressable, no out-of-band tooling required.
 | Component         | Version |
 |-------------------|---------|
 | Bootloader        | 2.0.1   |
-| RISC-V CPU FW     | 2.1.0   |
+| RISC-V CPU FW     | 2.2.0   |
 | SPECT FW          | 1.3.0   |
 
-Source: `third_party/libtropic` submodule (v4.1.0), directory
-`TROPIC01_fw_update_files/boot_v_2_0_1/fw_v_2_1_0/`.
+Source: `third_party/libtropic` submodule (v4.2.0), directory
+`TROPIC01_fw_update_files/boot_v_2_0_1/fw_v_2_2_0/`.
 
 ## Web Flasher
 
@@ -106,7 +106,8 @@ Output binaries: `.pio/build/cdc_badge_updater/{bootloader,partitions,firmware}.
 
 ## Version
 
-`v0.2.0` current release. `v0.1.0` was the initial release.
+The updater version equals the embedded TROPIC01 RISC-V application
+firmware version. `v2.2.0` is the current release.
 
 ## License
 
