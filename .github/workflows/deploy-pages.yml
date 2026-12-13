@@ -1,8 +1,6 @@
 name: Deploy GitHub Pages
 
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -31,16 +29,10 @@ jobs:
         id: tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EVENT_NAME: ${{ github.event_name }}
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
           REPO: ${{ github.repository }}
         run: |
-          if [ "$EVENT_NAME" = "release" ]; then
-            echo "tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
-          else
-            TAG="$(gh api "repos/$REPO/releases/latest" --jq '.tag_name' 2>/dev/null || echo '')"
-            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          fi
+          TAG="$(gh api "repos/$REPO/releases/latest" --jq '.tag_name' 2>/dev/null || echo '')"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Assemble site
         env:
